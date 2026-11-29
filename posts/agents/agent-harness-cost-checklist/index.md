@@ -5,7 +5,7 @@
 - Author: Dipkumar Patel
 - URL: https://dipkumar.dev/posts/agents/agent-harness-cost-checklist/
 - Published: 2026-04-20
-- Updated: 2026-04-22
+- Updated: 2026-10-03
 - Tags: agents, harness, cost, engineering
 
 ---

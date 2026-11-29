@@ -5,7 +5,7 @@
 - Author: Dipkumar Patel
 - URL: https://dipkumar.dev/posts/agents/agent-search-problem/
 - Published: 2026-03-16
-- Updated: 2026-03-19
+- Updated: 2026-10-03
 - Tags: agents, rag, search, mcp, llm
 
 ---

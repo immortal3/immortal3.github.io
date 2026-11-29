@@ -9,8 +9,241 @@
     <atom:link href="https://dipkumar.dev/feed.xml" rel="self" type="application/rss+xml" />
     <description>Essays on machine learning, AI agents, LLM internals, RAG, and distributed systems by Dipkumar Patel.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 03 Oct 2026 07:35:38 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 13:07:08 GMT</lastBuildDate>
     <generator>dipkumar.dev custom static generator</generator>
+    <item>
+      <title>LLM knows what&apos;s on your wrist</title>
+      <link>https://dipkumar.dev/posts/llm/llm-knows-whats-on-your-wrist/</link>
+      <guid isPermaLink="true">https://dipkumar.dev/posts/llm/llm-knows-whats-on-your-wrist/</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+      <dc:creator><![CDATA[Dipkumar Patel]]></dc:creator>
+      <description>Five vision LLMs, 100 Reddit watch photos, no web search: brand is nearly solved, exact references land about six in ten, and watches released after a model&apos;s training cutoff stumped every model with a published cutoff.</description>
+      <category>llm</category>
+      <category>vision</category>
+      <category>benchmark</category>
+      <category>watches</category>
+      <content:encoded><![CDATA[<p>If you’re into watches, you’re probably always looking at what’s on everyone else’s wrist. I like watches, though I’m usually happier looking at Veblen goods than buying them. Give a watch enthusiast a minute and they’ll explain the movement, the brand’s history, and three tiny details on the dial that you and I would never have noticed. By the end of it, I’m looking up a watch I had no intention of buying.</p>
+<p>So, I wondered how much of that an LLM could do from a photo. Could it tell me the brand? The exact watch? Could it tell me what’s ticking inside without seeing the back?</p>
+<p>Short version: the best model got the brand right 98 times out of 100, named the exact reference about six times in ten, and got the movement type right on 96 of 97 watches. Three models have a published training cutoff, and none of them got a single reference right on a watch released after it.</p>
+<h2 id="100-watches-from-reddit">100 watches from Reddit</h2><p>I pulled 100 photos from r/Watches and 18 other watch communities on Reddit. Most were wrist shots, the kind of picture that made me want to try this in the first place. Ten were handheld and 19 were off the wrist. There were 23 brands, though I ended up with 35 Seikos. If you spend enough time looking at watches on Reddit, that probably sounds familiar.</p>
+<link rel="stylesheet" href="/static/blog_photos/llm-knows-whats-on-your-wrist/figures.css">
+
+<figure class="wv-photo">
+  <img src="/static/blog_photos/llm-knows-whats-on-your-wrist/casio-a168.webp" width="960" height="960" alt="A silver Casio A168 digital watch on a wrist, with the Casio name clearly visible above the display." loading="lazy" decoding="async">
+  <figcaption>All five models got this Casio A168’s brand and reference right. <a href="https://www.reddit.com/r/Watches/comments/1q959ql/casio_a168wa1yes_first_impressions_this_watch/">Posted by u/ReviewEnvironmental2 in r/Watches</a>.</figcaption>
+</figure>
+
+<figure class="ch-chart" aria-labelledby="ch-what-i-put-in-front-of-the-models-1">
+  <figcaption class="ch-caption">
+    <strong class="ch-title" id="ch-what-i-put-in-front-of-the-models-1">What I put in front of the models</strong>
+    <span class="ch-context">100 Reddit photos grouped by watch era</span>
+  </figcaption>
+  <div class="ch-axis" aria-hidden="true"><div class="ch-axis-values"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span></div></div>
+  <div class="ch-row" data-v0="5"><span class="ch-label">Antique</span><div class="ch-reading" data-series="0" data-tip="Antique: 5"><span class="ch-track" aria-hidden="true"><span style="--ch-value:12.5%"></span></span><span class="ch-number">5</span></div></div>
+  <div class="ch-row" data-v0="13"><span class="ch-label">Other pre-1990</span><div class="ch-reading" data-series="0" data-tip="Other pre-1990: 13"><span class="ch-track" aria-hidden="true"><span style="--ch-value:32.5%"></span></span><span class="ch-number">13</span></div></div>
+  <div class="ch-row" data-v0="30"><span class="ch-label">1990–2019</span><div class="ch-reading" data-series="0" data-tip="1990–2019: 30"><span class="ch-track" aria-hidden="true"><span style="--ch-value:75%"></span></span><span class="ch-number">30</span></div></div>
+  <div class="ch-row" data-v0="37"><span class="ch-label">2020–2025</span><div class="ch-reading" data-series="0" data-tip="2020–2025: 37"><span class="ch-track" aria-hidden="true"><span style="--ch-value:92.5%"></span></span><span class="ch-number">37</span></div></div>
+  <div class="ch-row" data-v0="15"><span class="ch-label">2026 releases</span><div class="ch-reading ch-focus" data-series="0" data-tip="2026 releases: 15"><span class="ch-track" aria-hidden="true"><span style="--ch-value:37.5%"></span></span><span class="ch-number">15</span></div></div>
+</figure><p>I wanted both ends of the timeline. Some of the watches were a century old. Fifteen came out this year. A recent Reddit post can show a watch that’s been around for decades, so I tracked when the watch itself was first announced or already known to be public.</p>
+<details class="wv-sample">
+  <summary><span>See three sample records</span><span class="wv-sample-format">JSON</span></summary>
+  <pre><code class="language-json">[
+  {
+    "labels": {
+      "brand": "Casio",
+      "model_family": "A168",
+      "reference": "A168WA-1",
+      "case_width_mm": 36.3,
+      "movement_type": "quartz",
+      "caliber": "3298"
+    },
+    "era": "1990–2019",
+    "photo_type": "wrist",
+    "public_by": "2025"
+  },
+  {
+    "labels": {
+      "brand": "Seiko",
+      "model_family": "Prospex Speedtimer Solar Chronograph",
+      "reference": "SSC963",
+      "case_width_mm": 39.0,
+      "movement_type": "solar_quartz",
+      "caliber": "V192"
+    },
+    "era": "2026",
+    "photo_type": "wrist",
+    "public_by": "2026-02-04"
+  },
+  {
+    "labels": {
+      "brand": "Cartier",
+      "model_family": "Tank Normale",
+      "reference": null,
+      "case_width_mm": 23.0,
+      "movement_type": "manual",
+      "caliber": "LeCoultre 168"
+    },
+    "era": "antique",
+    "photo_type": "off-wrist",
+    "public_by": "1923"
+  }
+]</code></pre>
+</details>
+
+<h2 id="one-photo-six-answers">One photo, six answers</h2><p>I ran five models through OpenRouter. Every model got the same prompt, one re-encoded image per call, and a 4,096-token output cap. No web search, tools, Reddit title, or comments. The model had to give one answer per field and could leave a field blank.</p>
+<details class="wv-sample">
+  <summary><span>See the prompt</span><span class="wv-sample-format">TEXT</span></summary>
+  <pre><code>Identify the watch shown in this wrist photo. Give one best answer per field.
+Use null whenever you cannot identify a field with reasonable confidence.
+For case_width_mm, give the manufacturer's case diameter or horizontal case width
+excluding the crown, not the dial diameter or lug-to-lug length. For caliber, give
+the movement model or digital module number. Include the reference separately
+from the model family. Return only a JSON object with exactly these keys:
+brand, model_family, reference, case_width_mm, movement_type, caliber.
+Use strings except for case_width_mm, which must be a number. Movement type
+must be automatic, manual, quartz, solar_quartz, spring_drive, or null.</code></pre>
+</details>
+
+<p>The prompt says “wrist photo” for every image, including the 29 that weren’t on a wrist. None of the models seemed to mind.</p>
+<p>The six fields were brand, model family, exact reference, case width in millimeters, movement type, and caliber. Think of the family as Seiko Speedtimer and the reference as <code>SSC963</code>, the code for a specific version. Case width is the width of the whole case, excluding the crown. The caliber is the model of the movement inside.</p>
+<p>I accepted known aliases and gave case width half a millimeter of tolerance. For references, I ignored punctuation and treated market suffixes as the same watch, so Seiko’s <code>SRPE43J1</code> counts as <code>SRPE43</code>, and Omega’s <code>2531.80.00</code> counts as <code>2531.80</code>. For calibers, I ignored maker names, so “Valjoux 7750” counts as <code>7750</code>. Family names were the messy part. For names that missed my alias list, I set up a small grading workflow. Two Claude agents graded each name on their own, and a third broke the tie on the three they disagreed on. A name was either equivalent, broader or different, and only “equivalent” earned credit. So “Seamaster Professional 300M” counted for the Seamaster Diver 300M, but “Prospex” on its own didn’t count for a Prospex Solar Diver. The reference still had to match an accepted code.</p>
+<p>I scored brand on all 100 photos and had usable reference labels for 92, including five I inferred. Blanks and invalid responses stayed in the denominator.</p>
+<h2 id="knowing-the-brand-is-the-easy-part">Knowing the brand is the easy part</h2><figure class="ch-chart" aria-labelledby="ch-can-an-llm-identify-your-watch-2" data-ch-sortable="Brand · 100 photos|Exact reference · 92 photos" data-ch-toggle>
+  <figcaption class="ch-caption">
+    <strong class="ch-title" id="ch-can-an-llm-identify-your-watch-2">Can an LLM identify your watch?</strong>
+    <span class="ch-context">Share of labeled photos answered correctly, with no web search</span>
+  </figcaption>
+  <div class="ch-legend"><span class="ch-key" data-series="0">Brand · 100 photos</span><span class="ch-key ch-focus" data-series="1">Exact reference · 92 photos</span></div>
+  <div class="ch-axis" aria-hidden="true"><div class="ch-axis-values"><span>0</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div>
+  <div class="ch-row" data-v0="98" data-v1="61.9565"><span class="ch-label">GPT-6.2 Astra</span><div class="ch-series"><div class="ch-reading" data-series="0" data-tip="GPT-6.2 Astra · Brand · 100 photos: 98%"><span class="ch-track" aria-hidden="true"><span style="--ch-value:98%"></span></span><span class="ch-number"><span class="ch-sr">Brand · 100 photos, </span>98%</span></div><div class="ch-reading ch-focus" data-series="1" data-tip="GPT-6.2 Astra · Exact reference · 92 photos: 62%"><span class="ch-track" aria-hidden="true"><span style="--ch-value:61.96%"></span></span><span class="ch-number"><span class="ch-sr">Exact reference · 92 photos, </span>62%</span></div></div></div>
+  <div class="ch-row" data-v0="81" data-v1="59.7826"><span class="ch-label">Gemini 4 Hydrogen</span><div class="ch-series"><div class="ch-reading" data-series="0" data-tip="Gemini 4 Hydrogen · Brand · 100 photos: 81%"><span class="ch-track" aria-hidden="true"><span style="--ch-value:81%"></span></span><span class="ch-number"><span class="ch-sr">Brand · 100 photos, </span>81%</span></div><div class="ch-reading ch-focus" data-series="1" data-tip="Gemini 4 Hydrogen · Exact reference · 92 photos: 60%"><span class="ch-track" aria-hidden="true"><span style="--ch-value:59.78%"></span></span><span class="ch-number"><span class="ch-sr">Exact reference · 92 photos, </span>60%</span></div></div></div>
+  <div class="ch-row" data-v0="95" data-v1="50"><span class="ch-label">Claude Fable 5.2</span><div class="ch-series"><div class="ch-reading" data-series="0" data-tip="Claude Fable 5.2 · Brand · 100 photos: 95%"><span class="ch-track" aria-hidden="true"><span style="--ch-value:95%"></span></span><span class="ch-number"><span class="ch-sr">Brand · 100 photos, </span>95%</span></div><div class="ch-reading ch-focus" data-series="1" data-tip="Claude Fable 5.2 · Exact reference · 92 photos: 50%"><span class="ch-track" aria-hidden="true"><span style="--ch-value:50%"></span></span><span class="ch-number"><span class="ch-sr">Exact reference · 92 photos, </span>50%</span></div></div></div>
+  <div class="ch-row" data-v0="72" data-v1="39.1304"><span class="ch-label">Kimi K3.1 Pro</span><div class="ch-series"><div class="ch-reading" data-series="0" data-tip="Kimi K3.1 Pro · Brand · 100 photos: 72%"><span class="ch-track" aria-hidden="true"><span style="--ch-value:72%"></span></span><span class="ch-number"><span class="ch-sr">Brand · 100 photos, </span>72%</span></div><div class="ch-reading ch-focus" data-series="1" data-tip="Kimi K3.1 Pro · Exact reference · 92 photos: 39%"><span class="ch-track" aria-hidden="true"><span style="--ch-value:39.13%"></span></span><span class="ch-number"><span class="ch-sr">Exact reference · 92 photos, </span>39%</span></div></div></div>
+  <div class="ch-row" data-v0="74" data-v1="26.087"><span class="ch-label">GLM 5.3 FlashX</span><div class="ch-series"><div class="ch-reading" data-series="0" data-tip="GLM 5.3 FlashX · Brand · 100 photos: 74%"><span class="ch-track" aria-hidden="true"><span style="--ch-value:74%"></span></span><span class="ch-number"><span class="ch-sr">Brand · 100 photos, </span>74%</span></div><div class="ch-reading ch-focus" data-series="1" data-tip="GLM 5.3 FlashX · Exact reference · 92 photos: 26%"><span class="ch-track" aria-hidden="true"><span style="--ch-value:26.09%"></span></span><span class="ch-number"><span class="ch-sr">Exact reference · 92 photos, </span>26%</span></div></div></div>
+</figure><p>GPT-6.2 Astra got 98 brands right and also led on exact references, with 57 out of 92. Gemini 4 Hydrogen was two behind at 55. Removing the five inferred labels kept that same two-watch gap. Gemini was the more careful of the two, though. When it gave a reference, it was right 83% of the time, against 79% for Astra. Fable answered almost every time and was right on only 52% of the references it gave. Astra got the caliber right on 71 of the 82 watches with a label. That was the number I had to look at twice. I’d have to look up the caliber on watches I already know.</p>
+<p>Gemini got only 39 of 99 family names right, even though it was second on references. In 30 of its 55 correct references, it gave the exact code next to a family name as broad as “Prospex” or “5 Sports”. Fable did the same thing 25 times. Astra did it three times. I scored each field on its own, so a correct code could sit right next to a family name that didn’t earn credit. So the family score says more about how specific a model likes to be than about what it actually recognized.</p>
+<p>One thing I didn’t expect to matter this much was the output cap. <strong>Gemini got the brand right in 81 of its 83 usable replies.</strong> Its other 17 calls hit the 4,096-token limit without producing usable JSON. Kimi lost 26 calls that way and GLM lost 22. Astra and Fable never hit the limit. I kept those calls in the main chart because I wanted to know how often I’d actually get a correct answer back. So for Kimi and GLM, the low brand scores are mostly the cap talking, not what they knew.</p>
+<h2 id="knowing-when-to-stay-quiet">Knowing when to stay quiet</h2><p>The prompt let every model leave a field blank, and they used that very differently. It turned out to matter a lot for how much I could trust a code when one came back.</p>
+<figure class="ch-chart ch-scatter" aria-labelledby="ch-how-often-they-answered-and-how-often-th-3">
+  <figcaption class="ch-caption">
+    <strong class="ch-title" id="ch-how-often-they-answered-and-how-often-th-3">How often they answered, and how often they were right</strong>
+    <span class="ch-context">Exact references on the 92 labeled photos. Further right means a model gave a code more often; higher means its codes were right more often.</span>
+  </figcaption>
+  <div class="ch-plot-frame">
+    <span class="ch-axis-title ch-axis-y" aria-hidden="true">Right when it answered</span>
+    <div class="ch-plot">
+      <div aria-hidden="true"><span class="ch-grid ch-grid-x" style="--ch-pos:0%"><em>60%</em></span><span class="ch-grid ch-grid-x" style="--ch-pos:25%"><em>70%</em></span><span class="ch-grid ch-grid-x" style="--ch-pos:50%"><em>80%</em></span><span class="ch-grid ch-grid-x" style="--ch-pos:75%"><em>90%</em></span><span class="ch-grid ch-grid-x" style="--ch-pos:100%"><em>100%</em></span><span class="ch-grid ch-grid-y" style="--ch-pos:0%"><em>30%</em></span><span class="ch-grid ch-grid-y" style="--ch-pos:25%"><em>45%</em></span><span class="ch-grid ch-grid-y" style="--ch-pos:50%"><em>60%</em></span><span class="ch-grid ch-grid-y" style="--ch-pos:75%"><em>75%</em></span><span class="ch-grid ch-grid-y" style="--ch-pos:100%"><em>90%</em></span></div>
+      <button type="button" class="ch-point ch-focus" style="--ch-x:29.35%;--ch-y:88.89%" data-tip="Gemini 4 Hydrogen: Gave a reference 66 of 92, 71.7%; Right when it answered 55 of 66, 83.3%" aria-label="Gemini 4 Hydrogen: Gave a reference 66 of 92, 71.7%; Right when it answered 55 of 66, 83.3%"><span class="ch-point-label ch-label-left" aria-hidden="true">Gemini</span></button>
+      <button type="button" class="ch-point ch-focus" style="--ch-x:45.65%;--ch-y:81.94%" data-tip="GPT-6.2 Astra: Gave a reference 72 of 92, 78.3%; Right when it answered 57 of 72, 79.2%" aria-label="GPT-6.2 Astra: Gave a reference 72 of 92, 78.3%; Right when it answered 57 of 72, 79.2%"><span class="ch-point-label ch-label-right" aria-hidden="true">Astra</span></button>
+      <button type="button" class="ch-point" style="--ch-x:23.91%;--ch-y:43.75%" data-tip="Kimi K3.1 Pro: Gave a reference 64 of 92, 69.6%; Right when it answered 36 of 64, 56.3%" aria-label="Kimi K3.1 Pro: Gave a reference 64 of 92, 69.6%; Right when it answered 36 of 64, 56.3%"><span class="ch-point-label ch-label-right" aria-hidden="true">Kimi</span></button>
+      <button type="button" class="ch-point" style="--ch-x:91.85%;--ch-y:36.14%" data-tip="Claude Fable 5.2: Gave a reference 89 of 92, 96.7%; Right when it answered 46 of 89, 51.7%" aria-label="Claude Fable 5.2: Gave a reference 89 of 92, 96.7%; Right when it answered 46 of 89, 51.7%"><span class="ch-point-label ch-label-left" aria-hidden="true">Fable</span></button>
+      <button type="button" class="ch-point" style="--ch-x:32.07%;--ch-y:9.7%" data-tip="GLM 5.3 FlashX: Gave a reference 67 of 92, 72.8%; Right when it answered 24 of 67, 35.8%" aria-label="GLM 5.3 FlashX: Gave a reference 67 of 92, 72.8%; Right when it answered 24 of 67, 35.8%"><span class="ch-point-label ch-label-right" aria-hidden="true">GLM</span></button>
+    </div>
+    <span class="ch-axis-title ch-axis-x" aria-hidden="true">Gave a reference</span>
+  </div>
+</figure><p>Fable gave a reference for almost every photo and was right on about half of them. That left 43 wrong codes, the most of any model alongside GLM. On 22 of those, another model had the right answer. Astra and Gemini gave no reference for about a quarter of the photos, and the codes they did give were right roughly four times in five. If I were using one of these to look up a watch, the blank answer is the useful one. It tells me to go check.</p>
+<h2 id="whats-ticking-inside">What’s ticking inside</h2><p>This was the question I cared about most going in. Movement type turned out to be almost free for the best models, which surprised me. Astra got it right on 96 of the 97 watches with a label, and Fable got 93. The dial often says “Automatic” or “Solar”, so that part may be reading as much as knowing. The caliber is a different story, because it’s almost never printed on the dial.</p>
+<figure class="ch-chart" aria-labelledby="ch-what-they-said-about-the-movement-4" data-ch-sortable="Movement type|Caliber" data-ch-toggle>
+  <figcaption class="ch-caption">
+    <strong class="ch-title" id="ch-what-they-said-about-the-movement-4">What they said about the movement</strong>
+    <span class="ch-context">Movement type on 97 labeled watches, caliber on 82</span>
+  </figcaption>
+  <div class="ch-legend"><span class="ch-key" data-series="0">Movement type</span><span class="ch-key ch-focus" data-series="1">Caliber</span></div>
+  <div class="ch-axis" aria-hidden="true"><div class="ch-axis-values"><span>0</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div>
+  <div class="ch-row" data-v0="98.9691" data-v1="86.5854"><span class="ch-label">GPT-6.2 Astra</span><div class="ch-series"><div class="ch-reading" data-series="0" data-tip="GPT-6.2 Astra · Movement type: 96 / 97 (99.0%)"><span class="ch-track" aria-hidden="true"><span style="--ch-value:98.97%"></span></span><span class="ch-number"><span class="ch-sr">Movement type, </span>96 / 97</span></div><div class="ch-reading ch-focus" data-series="1" data-tip="GPT-6.2 Astra · Caliber: 71 / 82 (86.6%)"><span class="ch-track" aria-hidden="true"><span style="--ch-value:86.59%"></span></span><span class="ch-number"><span class="ch-sr">Caliber, </span>71 / 82</span></div></div></div>
+  <div class="ch-row" data-v0="95.8763" data-v1="82.9268"><span class="ch-label">Claude Fable 5.2</span><div class="ch-series"><div class="ch-reading" data-series="0" data-tip="Claude Fable 5.2 · Movement type: 93 / 97 (95.9%)"><span class="ch-track" aria-hidden="true"><span style="--ch-value:95.88%"></span></span><span class="ch-number"><span class="ch-sr">Movement type, </span>93 / 97</span></div><div class="ch-reading ch-focus" data-series="1" data-tip="Claude Fable 5.2 · Caliber: 68 / 82 (82.9%)"><span class="ch-track" aria-hidden="true"><span style="--ch-value:82.93%"></span></span><span class="ch-number"><span class="ch-sr">Caliber, </span>68 / 82</span></div></div></div>
+  <div class="ch-row" data-v0="81.4433" data-v1="75.6098"><span class="ch-label">Gemini 4 Hydrogen</span><div class="ch-series"><div class="ch-reading" data-series="0" data-tip="Gemini 4 Hydrogen · Movement type: 79 / 97 (81.4%)"><span class="ch-track" aria-hidden="true"><span style="--ch-value:81.44%"></span></span><span class="ch-number"><span class="ch-sr">Movement type, </span>79 / 97</span></div><div class="ch-reading ch-focus" data-series="1" data-tip="Gemini 4 Hydrogen · Caliber: 62 / 82 (75.6%)"><span class="ch-track" aria-hidden="true"><span style="--ch-value:75.61%"></span></span><span class="ch-number"><span class="ch-sr">Caliber, </span>62 / 82</span></div></div></div>
+  <div class="ch-row" data-v0="70.1031" data-v1="57.3171"><span class="ch-label">Kimi K3.1 Pro</span><div class="ch-series"><div class="ch-reading" data-series="0" data-tip="Kimi K3.1 Pro · Movement type: 68 / 97 (70.1%)"><span class="ch-track" aria-hidden="true"><span style="--ch-value:70.1%"></span></span><span class="ch-number"><span class="ch-sr">Movement type, </span>68 / 97</span></div><div class="ch-reading ch-focus" data-series="1" data-tip="Kimi K3.1 Pro · Caliber: 47 / 82 (57.3%)"><span class="ch-track" aria-hidden="true"><span style="--ch-value:57.32%"></span></span><span class="ch-number"><span class="ch-sr">Caliber, </span>47 / 82</span></div></div></div>
+  <div class="ch-row" data-v0="74.2268" data-v1="42.6829"><span class="ch-label">GLM 5.3 FlashX</span><div class="ch-series"><div class="ch-reading" data-series="0" data-tip="GLM 5.3 FlashX · Movement type: 72 / 97 (74.2%)"><span class="ch-track" aria-hidden="true"><span style="--ch-value:74.23%"></span></span><span class="ch-number"><span class="ch-sr">Movement type, </span>72 / 97</span></div><div class="ch-reading ch-focus" data-series="1" data-tip="GLM 5.3 FlashX · Caliber: 35 / 82 (42.7%)"><span class="ch-track" aria-hidden="true"><span style="--ch-value:42.68%"></span></span><span class="ch-number"><span class="ch-sr">Caliber, </span>35 / 82</span></div></div></div>
+</figure><p>Astra named the right caliber on 71 of 82 watches. One of those caught a mistake in my own answer key. I had a Hamilton Khaki King down as an H-10. Four models said H-40, and when I checked, Hamilton’s own page agreed with them. The photo even shows a day-date window, which the H-10 doesn’t have. I fixed the label and rescored everything.</p>
+<h2 id="what-if-i-asked-all-five">What if I asked all five?</h2><p>At least one model got the exact reference right on 69 of the 92 photos with a label. I had the answer key to tell me which one. Could I get anywhere close by counting votes?</p>
+<p>I matched codes the same way as in scoring and started with a majority vote. Then I raised the bar to four matching answers, and finally to all five.</p>
+<figure class="ch-chart ch-stacked" aria-labelledby="ch-when-the-models-agreed-were-they-right-5">
+  <figcaption class="ch-caption">
+    <strong class="ch-title" id="ch-when-the-models-agreed-were-they-right-5">When the models agreed, were they right?</strong>
+    <span class="ch-context">Each bar represents all 92 labeled photos. The last row is the most careful single model, for comparison.</span>
+  </figcaption>
+  <div class="ch-legend"><span class="ch-key ch-focus" data-series="0">Right</span><span class="ch-key" data-series="1">Wrong</span><span class="ch-key ch-empty" data-series="2">No answer</span></div>
+  <div class="ch-row"><span class="ch-label">3+ matching votes</span><div><div class="ch-reading ch-focus" data-tip="3+ matching votes: 88% right (51 answered · 45 right · 6 wrong)"><span class="ch-track ch-stack" aria-hidden="true"><span style="--ch-value:48.91%"></span><span style="--ch-value:6.52%"></span></span><span class="ch-number">88% right</span></div><div class="ch-note">51 answered · 45 right · 6 wrong</div></div></div>
+  <div class="ch-row"><span class="ch-label">4+ matching votes</span><div><div class="ch-reading ch-focus" data-tip="4+ matching votes: 88% right (33 answered · 29 right · 4 wrong)"><span class="ch-track ch-stack" aria-hidden="true"><span style="--ch-value:31.52%"></span><span style="--ch-value:4.35%"></span></span><span class="ch-number">88% right</span></div><div class="ch-note">33 answered · 29 right · 4 wrong</div></div></div>
+  <div class="ch-row"><span class="ch-label">All 5 matched</span><div><div class="ch-reading ch-focus" data-tip="All 5 matched: 89% right (18 answered · 16 right · 2 wrong)"><span class="ch-track ch-stack" aria-hidden="true"><span style="--ch-value:17.39%"></span><span style="--ch-value:2.17%"></span></span><span class="ch-number">89% right</span></div><div class="ch-note">18 answered · 16 right · 2 wrong</div></div></div>
+  <div class="ch-row"><span class="ch-label">Gemini alone</span><div><div class="ch-reading ch-focus" data-tip="Gemini alone: 83% right (66 answered · 55 right · 11 wrong)"><span class="ch-track ch-stack" aria-hidden="true"><span style="--ch-value:59.78%"></span><span style="--ch-value:11.96%"></span></span><span class="ch-number">83% right</span></div><div class="ch-note">66 answered · 55 right · 11 wrong</div></div></div>
+</figure><p>Honestly, voting barely beat the most careful single model. Gemini on its own gave 66 references and got 83% of them right. A three-vote majority gave 51 and got 88% right, for five times the calls. Asking for more agreement mostly cost me answers. Even with all five giving the same code, two out of 18 were wrong. One was a Tissot PRX that all five called the 40 mm version, when the owner said it was the 35 mm. I can’t tell the size from that photo either. The other was this Seiko.</p>
+<h2 id="the-same-wrong-answer-five-times">The same wrong answer, five times</h2><p>All five models picked the same Seiko Speedtimer reference for a pink dial. Three said <code>SSC813</code> and two said <code>SSC813P1</code>, where <code>P1</code> is only a market code. The watch was an <code>SSC963</code>. The two references share a 39 mm case and a V192 solar movement, which all five got right. Seiko had documented the pink model by February, before all three published cutoffs I could verify. If I’d checked only the brand and specs, I’d have thought all five nailed it. <a href="https://www.seikowatches.com/us-en/products/prospex/ssc963">Seiko SSC963</a> · <a href="https://www.seikowatches.com/us-en/products/prospex/ssc813">Seiko SSC813</a> · <a href="https://shop.seikoboutique.com.ph/blogs/news/prospex-speedtimer-youngtimer-collection-ssc961p1-ssc963p1-ssc965p1">Dated Seiko announcement</a></p>
+<p>The oldest watches had their own version of this. The seller identified one as a 1923 Cartier Tank Normale. All five saw a Cartier, and all five said Tank Louis Cartier. I can imagine making that mistake myself. Seeing five models make it together is the part I keep coming back to.</p>
+<div class="wv-photo-pair">
+  <figure class="wv-photo">
+    <img src="/static/blog_photos/llm-knows-whats-on-your-wrist/seiko-speedtimer-ssc963.webp" width="810" height="1080" alt="A Seiko Speedtimer on a wrist, with a pale pink dial, black subdials, and a steel bracelet." loading="lazy" decoding="async">
+    <figcaption><strong>Seiko Speedtimer SSC963.</strong> It’s easy to miss the pink in this light. <a href="https://www.reddit.com/r/relogios/comments/1w8xbn4/speedtimer_rosa/">Posted by u/4grb11 in r/relogios</a>.</figcaption>
+  </figure>
+  <figure class="wv-photo">
+    <img src="/static/blog_photos/llm-knows-whats-on-your-wrist/cartier-tank-normale.webp" width="720" height="1080" alt="A rectangular gold Cartier with a white Roman numeral dial and a brown leather strap, laid diagonally across denim." loading="lazy" decoding="async">
+    <figcaption><strong>Cartier Tank Normale, dated 1923 by the seller.</strong> All five called it a Tank Louis Cartier. <a href="https://www.reddit.com/r/Watchexchange/comments/1rlv3cj/wts_cartier_tank_normale_new_york_from_1923/">Posted by u/SteelCityVintage in r/Watchexchange</a>.</figcaption>
+  </figure>
+</div>
+
+<h2 id="size-is-the-blind-spot">Size is the blind spot</h2><p>A photo can’t really tell you how big a watch is, and several of the shared misses came down to size. All five models called a 35 mm Tissot PRX the 40 mm version. Four called Tudor’s new 39 mm Black Bay Chrono the older 41 mm one. Three called a 39 mm Longines Zulu Time the 42 mm one. In each case the dial matched, and the models picked the more common size.</p>
+<p>When they did give a case width, the better models were usually close. Gemini was within half a millimeter on 71 of the 73 widths it gave. Astra was within half a millimeter on 77 of 85.</p>
+<h2 id="which-brands-tripped-them-up">Which brands tripped them up?</h2><p>Seiko accounted for the most missed references for every model, but it was also my biggest group, and ten of its 35 photos were 2026 releases. Astra recognized the brand on all 35 Seikos and missed the exact reference on 15. Leave out the 2026 releases and Astra missed only five of the other 25, and Gemini seven. On the smaller batches, Fable and GLM missed all five Tudors. Every model got at least five of the seven Casios right.</p>
+<figure class="ch-chart ch-matrix-chart" aria-labelledby="ch-exact-reference-misses-by-brand-6">
+  <figcaption class="ch-caption">
+    <strong class="ch-title" id="ch-exact-reference-misses-by-brand-6">Exact-reference misses by brand</strong>
+    <span class="ch-context">Six brands with at least five labeled photos. Cells show misses out of labeled photos, including blanks and invalid replies. Darker cells mean a higher miss rate.</span>
+  </figcaption>
+  <table class="ch-matrix" aria-labelledby="ch-exact-reference-misses-by-brand-6">
+    <thead>
+      <tr><th scope="col">Brand</th><th scope="col">Astra</th><th scope="col">Gemini</th><th scope="col">Fable</th><th scope="col">Kimi</th><th scope="col">GLM</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Seiko</th><td data-tip="Seiko · Astra: missed 15 of 35 (43%)" style="--ch-shade:0.4286">15/35</td><td data-tip="Seiko · Gemini: missed 17 of 35 (49%)" style="--ch-shade:0.4857">17/35</td><td data-tip="Seiko · Fable: missed 18 of 35 (51%)" style="--ch-shade:0.5143">18/35</td><td data-tip="Seiko · Kimi: missed 25 of 35 (71%)" style="--ch-shade:0.7143">25/35</td><td data-tip="Seiko · GLM: missed 29 of 35 (83%)" style="--ch-shade:0.8286">29/35</td></tr>
+      <tr><th scope="row">Citizen</th><td data-tip="Citizen · Astra: missed 2 of 9 (22%)" style="--ch-shade:0.2222">2/9</td><td data-tip="Citizen · Gemini: missed 2 of 9 (22%)" style="--ch-shade:0.2222">2/9</td><td data-tip="Citizen · Fable: missed 4 of 9 (44%)" style="--ch-shade:0.4444">4/9</td><td data-tip="Citizen · Kimi: missed 6 of 9 (67%)" style="--ch-shade:0.6667">6/9</td><td data-tip="Citizen · GLM: missed 6 of 9 (67%)" style="--ch-shade:0.6667">6/9</td></tr>
+      <tr><th scope="row">Omega</th><td data-tip="Omega · Astra: missed 3 of 7 (43%)" style="--ch-shade:0.4286">3/7</td><td data-tip="Omega · Gemini: missed 2 of 7 (29%)" style="--ch-shade:0.2857">2/7</td><td data-tip="Omega · Fable: missed 4 of 7 (57%)" style="--ch-shade:0.5714">4/7</td><td data-tip="Omega · Kimi: missed 4 of 7 (57%)" style="--ch-shade:0.5714">4/7</td><td data-tip="Omega · GLM: missed 5 of 7 (71%)" style="--ch-shade:0.7143">5/7</td></tr>
+      <tr><th scope="row">Casio</th><td data-tip="Casio · Astra: missed 2 of 7 (29%)" style="--ch-shade:0.2857">2/7</td><td data-tip="Casio · Gemini: missed 1 of 7 (14%)" style="--ch-shade:0.1429">1/7</td><td data-tip="Casio · Fable: missed 1 of 7 (14%)" style="--ch-shade:0.1429">1/7</td><td data-tip="Casio · Kimi: missed 1 of 7 (14%)" style="--ch-shade:0.1429">1/7</td><td data-tip="Casio · GLM: missed 2 of 7 (29%)" style="--ch-shade:0.2857">2/7</td></tr>
+      <tr><th scope="row">Rolex</th><td data-tip="Rolex · Astra: missed 0 of 5 (0%)" style="--ch-shade:0">0/5</td><td data-tip="Rolex · Gemini: missed 1 of 5 (20%)" style="--ch-shade:0.2">1/5</td><td data-tip="Rolex · Fable: missed 2 of 5 (40%)" style="--ch-shade:0.4">2/5</td><td data-tip="Rolex · Kimi: missed 3 of 5 (60%)" style="--ch-shade:0.6">3/5</td><td data-tip="Rolex · GLM: missed 3 of 5 (60%)" style="--ch-shade:0.6">3/5</td></tr>
+      <tr><th scope="row">Tudor</th><td data-tip="Tudor · Astra: missed 2 of 5 (40%)" style="--ch-shade:0.4">2/5</td><td data-tip="Tudor · Gemini: missed 3 of 5 (60%)" style="--ch-shade:0.6">3/5</td><td data-tip="Tudor · Fable: missed 5 of 5 (100%)" style="--ch-shade:1">5/5</td><td data-tip="Tudor · Kimi: missed 4 of 5 (80%)" style="--ch-shade:0.8">4/5</td><td data-tip="Tudor · GLM: missed 5 of 5 (100%)" style="--ch-shade:1">5/5</td></tr>
+    </tbody>
+  </table>
+</figure><p>When I looked just at the brand names, only seven of the 500 calls gave a name that the scorer marked wrong. All seven came from three photos. On one of those, three models said some version of “Omega × Swatch” for a MoonSwatch I’d labeled Swatch. Both names belong on that watch. I’d give them that one if we were doing this over coffee. <a href="https://www.swatch.com/en-us/bioceramic-moonswatch-collection.html">Swatch’s MoonSwatch collection</a></p>
+<h2 id="what-about-brand-new-watches">What about brand-new watches?</h2><p>I could verify three published knowledge cutoffs. Gemini’s was March 2026, Astra’s was May 18, and Fable’s was June. I compared each model’s results on watches known to be public before its cutoff with watches first announced after it. Cases with uncertain dates or dates that overlapped the cutoff stayed out of the comparison. <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-hydrogen">Google</a> · <a href="https://developers.openai.com/api/docs/models/gpt-6.2-astra">OpenAI</a> · <a href="https://platform.claude.com/docs/en/models/fable-5-2/overview">Anthropic</a></p>
+<figure class="ch-chart" aria-labelledby="ch-exact-references-before-and-after-the-cu-7" data-ch-toggle>
+  <figcaption class="ch-caption">
+    <strong class="ch-title" id="ch-exact-references-before-and-after-the-cu-7">Exact references before and after the cutoff</strong>
+    <span class="ch-context">Correct answers out of labeled photos in each group</span>
+  </figcaption>
+  <div class="ch-legend"><span class="ch-key" data-series="0">Before cutoff</span><span class="ch-key ch-focus" data-series="1">After cutoff</span></div>
+  <div class="ch-axis" aria-hidden="true"><div class="ch-axis-values"><span>0</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div>
+  <div class="ch-row" data-v0="68.6747" data-v1="0"><span class="ch-label">GPT-6.2 Astra</span><div class="ch-series"><div class="ch-reading" data-series="0" data-tip="GPT-6.2 Astra · Before cutoff: 57 / 83 (68.7%)"><span class="ch-track" aria-hidden="true"><span style="--ch-value:68.67%"></span></span><span class="ch-number"><span class="ch-sr">Before cutoff, </span>57 / 83</span></div><div class="ch-reading ch-focus" data-series="1" data-tip="GPT-6.2 Astra · After cutoff: 0 / 8 (0.0%)"><span class="ch-track" aria-hidden="true"><span style="--ch-value:0%"></span></span><span class="ch-number"><span class="ch-sr">After cutoff, </span>0 / 8</span></div></div></div>
+  <div class="ch-row" data-v0="68.75" data-v1="0"><span class="ch-label">Gemini 4 Hydrogen</span><div class="ch-series"><div class="ch-reading" data-series="0" data-tip="Gemini 4 Hydrogen · Before cutoff: 55 / 80 (68.8%)"><span class="ch-track" aria-hidden="true"><span style="--ch-value:68.75%"></span></span><span class="ch-number"><span class="ch-sr">Before cutoff, </span>55 / 80</span></div><div class="ch-reading ch-focus" data-series="1" data-tip="Gemini 4 Hydrogen · After cutoff: 0 / 10 (0.0%)"><span class="ch-track" aria-hidden="true"><span style="--ch-value:0%"></span></span><span class="ch-number"><span class="ch-sr">After cutoff, </span>0 / 10</span></div></div></div>
+  <div class="ch-row" data-v0="55.4217" data-v1="0"><span class="ch-label">Claude Fable 5.2</span><div class="ch-series"><div class="ch-reading" data-series="0" data-tip="Claude Fable 5.2 · Before cutoff: 46 / 83 (55.4%)"><span class="ch-track" aria-hidden="true"><span style="--ch-value:55.42%"></span></span><span class="ch-number"><span class="ch-sr">Before cutoff, </span>46 / 83</span></div><div class="ch-reading ch-focus" data-series="1" data-tip="Claude Fable 5.2 · After cutoff: 0 / 6 (0.0%)"><span class="ch-track" aria-hidden="true"><span style="--ch-value:0%"></span></span><span class="ch-number"><span class="ch-sr">After cutoff, </span>0 / 6</span></div></div></div>
+</figure><p>I expected a drop. The way they got to zero was more interesting. Astra left all eight references blank. Fable guessed five wrong and left one blank. Five of Gemini’s ten responses didn’t yield valid JSON, four left the reference blank, and one guessed wrong.</p>
+<p>Those are small groups, and several of the watches came from the same Seiko launch. A cutoff is also a pretty blunt instrument for figuring out what a model saw during training. On this particular set, though, I’d take Astra’s blank answer over a reference code I’d spend ten minutes looking up.</p>
+<h2 id="what-it-cost">What it cost</h2><p>OpenRouter billed <strong>$9.32 for the 500 image calls</strong> that went into these results. That’s a little under two cents per call on average. The model choice mattered far more than I expected. Astra had the most correct references and cost $1.90 for its 100 calls, and Gemini cost $1.82. That works out to about 3.3 cents per correct reference for both. GLM cost just $0.26 and got 24 references right, about a cent each.</p>
+<figure class="ch-chart" aria-labelledby="ch-what-100-photos-cost-by-model-8">
+  <figcaption class="ch-caption">
+    <strong class="ch-title" id="ch-what-100-photos-cost-by-model-8">What 100 photos cost by model</strong>
+    <span class="ch-context">Recorded OpenRouter inference charges in USD</span>
+  </figcaption>
+  <div class="ch-axis" aria-hidden="true"><div class="ch-axis-values"><span>$0</span><span>$1</span><span>$2</span><span>$3</span></div></div>
+  <div class="ch-row" data-v0="0.26"><span class="ch-label">GLM 5.3 FlashX</span><div class="ch-reading ch-focus" data-series="0" data-tip="GLM 5.3 FlashX: $0.26"><span class="ch-track" aria-hidden="true"><span style="--ch-value:8.67%"></span></span><span class="ch-number">$0.26</span></div></div>
+  <div class="ch-row" data-v0="1.82"><span class="ch-label">Gemini 4 Hydrogen</span><div class="ch-reading ch-focus" data-series="0" data-tip="Gemini 4 Hydrogen: $1.82"><span class="ch-track" aria-hidden="true"><span style="--ch-value:60.67%"></span></span><span class="ch-number">$1.82</span></div></div>
+  <div class="ch-row" data-v0="1.9"><span class="ch-label">GPT-6.2 Astra</span><div class="ch-reading ch-focus" data-series="0" data-tip="GPT-6.2 Astra: $1.90"><span class="ch-track" aria-hidden="true"><span style="--ch-value:63.33%"></span></span><span class="ch-number">$1.90</span></div></div>
+  <div class="ch-row" data-v0="2.47"><span class="ch-label">Kimi K3.1 Pro</span><div class="ch-reading ch-focus" data-series="0" data-tip="Kimi K3.1 Pro: $2.47"><span class="ch-track" aria-hidden="true"><span style="--ch-value:82.33%"></span></span><span class="ch-number">$2.47</span></div></div>
+  <div class="ch-row" data-v0="2.87"><span class="ch-label">Claude Fable 5.2</span><div class="ch-reading ch-focus" data-series="0" data-tip="Claude Fable 5.2: $2.87"><span class="ch-track" aria-hidden="true"><span style="--ch-value:95.67%"></span></span><span class="ch-number">$2.87</span></div></div>
+</figure><p>The time per answer varied just as much. Astra and Fable took a median of 6 to 7 seconds per answer and used a few hundred output tokens. Gemini and Kimi spent around 2,000 tokens reasoning before they answered, took 13 to 15 seconds, and sometimes ran out of room entirely.</p>
+<figure class="ch-chart" aria-labelledby="ch-how-much-they-wrote-per-photo-9">
+  <figcaption class="ch-caption">
+    <strong class="ch-title" id="ch-how-much-they-wrote-per-photo-9">How much they wrote per photo</strong>
+    <span class="ch-context">Mean output tokens, including reasoning, with a 4,096-token cap</span>
+  </figcaption>
+  <div class="ch-axis" aria-hidden="true"><div class="ch-axis-values"><span>0</span><span>1,000</span><span>2,000</span><span>3,000</span></div></div>
+  <div class="ch-row" data-v0="207"><span class="ch-label">GPT-6.2 Astra</span><div class="ch-reading ch-focus" data-series="0" data-tip="GPT-6.2 Astra: 207"><span class="ch-track" aria-hidden="true"><span style="--ch-value:6.9%"></span></span><span class="ch-number">207</span></div></div>
+  <div class="ch-row" data-v0="459"><span class="ch-label">Claude Fable 5.2</span><div class="ch-reading ch-focus" data-series="0" data-tip="Claude Fable 5.2: 459"><span class="ch-track" aria-hidden="true"><span style="--ch-value:15.3%"></span></span><span class="ch-number">459</span></div></div>
+  <div class="ch-row" data-v0="1777"><span class="ch-label">GLM 5.3 FlashX</span><div class="ch-reading ch-focus" data-series="0" data-tip="GLM 5.3 FlashX: 1,777"><span class="ch-track" aria-hidden="true"><span style="--ch-value:59.23%"></span></span><span class="ch-number">1,777</span></div></div>
+  <div class="ch-row" data-v0="2178"><span class="ch-label">Gemini 4 Hydrogen</span><div class="ch-reading ch-focus" data-series="0" data-tip="Gemini 4 Hydrogen: 2,178"><span class="ch-track" aria-hidden="true"><span style="--ch-value:72.6%"></span></span><span class="ch-number">2,178</span></div></div>
+  <div class="ch-row" data-v0="2377"><span class="ch-label">Kimi K3.1 Pro</span><div class="ch-reading ch-focus" data-series="0" data-tip="Kimi K3.1 Pro: 2,377"><span class="ch-track" aria-hidden="true"><span style="--ch-value:79.23%"></span></span><span class="ch-number">2,377</span></div></div>
+</figure><p>So, would I use one of these? To start looking up a watch I spotted, sure. If I were buying it, I’d still check the reference on the case back or with the manufacturer. There are a few things I’d like to try next. First, cover up the brand and lettering on the dial, run the same photos again, and see how much the models can tell from the watch itself. That’s the version of the game I’d want to play too. I’d also rerun the 65 calls that hit the cap with more room, to see how much of the gap between models was just budget. And I’d give the models web search, to see whether looking a code up closes the gap on watches released after their cutoff.</p>
+]]></content:encoded>
+    </item>
     <item>
       <title>Wordmaze: a one-shot, verifier-graded puzzle for RL</title>
       <link>https://dipkumar.dev/posts/llm/wordmaze/</link>

@@ -62,7 +62,7 @@
                 onload="this.onload=null;this.rel='stylesheet'">
             <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Geist:wght@300;400;500;600;700&display=swap"></noscript>
 
-            <link rel="stylesheet" href="/static/style.css?v=e30a6875">
+            <link rel="stylesheet" href="/static/style.css?v=271ab4c5">
             
             
             <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css"
@@ -147,6 +147,16 @@
                                             <ul class="related-posts-list">
                                                 
                                                     <li class="related-post-item">
+                                                        <a href="/posts/llm/llm-knows-whats-on-your-wrist/" class="related-post-link">
+                                                            <span class="related-post-emoji">⌚</span>
+                                                            <span class="related-post-title">LLM knows what&#39;s on your wrist</span>
+                                                        </a>
+                                                        
+                                                            <p class="related-post-description">Five vision LLMs, 100 Reddit watch photos, no web search: brand is nearly solved, exact references land about six in ten, and watches released after a model&#39;s training cutoff stumped every model with a published cutoff.</p>
+                                                        
+                                                    </li>
+                                                
+                                                    <li class="related-post-item">
                                                         <a href="/posts/llm/wordmaze/" class="related-post-link">
                                                             <span class="related-post-emoji">🔤</span>
                                                             <span class="related-post-title">Wordmaze: a one-shot, verifier-graded puzzle for RL</span>
@@ -163,16 +173,6 @@
                                                         </a>
                                                         
                                                             <p class="related-post-description">What Anthropic Claude Managed Agents provide, where the API is limited, and gotchas around sessions, environments, tools, and GitHub repos.</p>
-                                                        
-                                                    </li>
-                                                
-                                                    <li class="related-post-item">
-                                                        <a href="/posts/markets/indigo-investor-view/" class="related-post-link">
-                                                            <span class="related-post-emoji">✈️</span>
-                                                            <span class="related-post-title">IndiGo: India&#39;s Affordable Growth Carrier, by the Numbers</span>
-                                                        </a>
-                                                        
-                                                            <p class="related-post-description">A beginner-friendly look at IndiGo. A live widget lets you tune three assumptions about how India flies and see what that means for IndiGo&#39;s size and market value in 5 to 10 years.</p>
                                                         
                                                     </li>
                                                 
@@ -218,6 +218,13 @@
                 pre.style.position = 'relative';
                 pre.appendChild(btn);
             });
+
+            if (document.querySelector('.ch-chart')) {
+                var cs = document.createElement('script');
+                cs.src = '/static/charts-client.js?v=8186a283';
+                cs.defer = true;
+                document.body.appendChild(cs);
+            }
 
             if (document.querySelector('.language-mermaid')) {
                 var s = document.createElement('script');

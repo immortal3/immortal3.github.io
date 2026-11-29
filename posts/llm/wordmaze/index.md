@@ -5,7 +5,7 @@
 - Author: Dipkumar Patel
 - URL: https://dipkumar.dev/posts/llm/wordmaze/
 - Published: 2026-06-03
-- Updated: 2026-06-04
+- Updated: 2026-10-03
 - Tags: llm, rl, grpo, reasoning, dataset
 
 ---

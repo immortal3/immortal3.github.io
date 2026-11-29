@@ -41,7 +41,7 @@
             <meta property="og:image:alt" content="Wordmaze: a one-shot, verifier-graded puzzle for RL — Dip" />
             
             <meta property="article:published_time" content="2026-06-03T13:30:00.000Z" />
-            <meta property="article:modified_time" content="2026-06-04T13:47:54.000Z" />
+            <meta property="article:modified_time" content="2026-10-03T07:35:44.000Z" />
             <meta property="article:author" content="Dipkumar Patel" />
             
             <meta property="article:tag" content="llm" />
@@ -72,7 +72,7 @@
                 onload="this.onload=null;this.rel='stylesheet'">
             <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Geist:wght@300;400;500;600;700&display=swap"></noscript>
 
-            <link rel="stylesheet" href="/static/style.css?v=e30a6875">
+            <link rel="stylesheet" href="/static/style.css?v=271ab4c5">
             
             
             <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css"
@@ -80,7 +80,7 @@
             
             
             <script type="application/ld+json">
-            {"@context":"https://schema.org","@type":"BlogPosting","headline":"Wordmaze: a one-shot, verifier-graded puzzle for RL","description":"Wordmaze is a single-turn word-ladder puzzle with a password constraint, built to be trivially gradable for RL.","datePublished":"2026-06-03T13:30:00.000Z","dateModified":"2026-06-04T13:47:54.000Z","inLanguage":"en","keywords":"llm, rl, grpo, reasoning, dataset","wordCount":4745,"author":{"@type":"Person","name":"Dipkumar Patel","alternateName":"Dip","url":"https://dipkumar.dev","image":"https://dipkumar.dev/static/profile_image.jpeg","jobTitle":"Founding Engineer","worksFor":{"@type":"Organization","name":"Rapidflare","url":"https://rapidflare.ai"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Ahmedabad University","url":"https://ahduni.edu.in"},"knowsAbout":["Machine Learning","Large Language Models","LLM Inference","AI Agents","Retrieval-Augmented Generation","Distributed Systems"],"sameAs":["https://github.com/immortal3","https://x.com/immortaldip","https://www.linkedin.com/in/dipkumar-p-patel/"]},"publisher":{"@type":"Organization","name":"Dipkumar Patel","url":"https://dipkumar.dev","logo":{"@type":"ImageObject","url":"https://dipkumar.dev/static/icon.jpeg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://dipkumar.dev/posts/llm/wordmaze/"},"image":{"@type":"ImageObject","url":"https://dipkumar.dev/og/llm/wordmaze.jpg","width":1200,"height":630}}
+            {"@context":"https://schema.org","@type":"BlogPosting","headline":"Wordmaze: a one-shot, verifier-graded puzzle for RL","description":"Wordmaze is a single-turn word-ladder puzzle with a password constraint, built to be trivially gradable for RL.","datePublished":"2026-06-03T13:30:00.000Z","dateModified":"2026-10-03T07:35:44.000Z","inLanguage":"en","keywords":"llm, rl, grpo, reasoning, dataset","wordCount":4745,"author":{"@type":"Person","name":"Dipkumar Patel","alternateName":"Dip","url":"https://dipkumar.dev","image":"https://dipkumar.dev/static/profile_image.jpeg","jobTitle":"Founding Engineer","worksFor":{"@type":"Organization","name":"Rapidflare","url":"https://rapidflare.ai"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Ahmedabad University","url":"https://ahduni.edu.in"},"knowsAbout":["Machine Learning","Large Language Models","LLM Inference","AI Agents","Retrieval-Augmented Generation","Distributed Systems"],"sameAs":["https://github.com/immortal3","https://x.com/immortaldip","https://www.linkedin.com/in/dipkumar-p-patel/"]},"publisher":{"@type":"Organization","name":"Dipkumar Patel","url":"https://dipkumar.dev","logo":{"@type":"ImageObject","url":"https://dipkumar.dev/static/icon.jpeg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://dipkumar.dev/posts/llm/wordmaze/"},"image":{"@type":"ImageObject","url":"https://dipkumar.dev/og/llm/wordmaze.jpg","width":1200,"height":630}}
             </script>
             
             
@@ -122,6 +122,8 @@
                                         
                                         <div class="date-meta">
                                             June 3, 2026
+                                            
+                                            <span class="updated-date">· Updated Oct 3, 2026</span>
                                             
                                             
                                             <span class="reading-time">24 min read</span>
@@ -642,6 +644,13 @@ Each row also carries a ready-to-use <code>prompt</code> and chat <code>messages
                 pre.style.position = 'relative';
                 pre.appendChild(btn);
             });
+
+            if (document.querySelector('.ch-chart')) {
+                var cs = document.createElement('script');
+                cs.src = '/static/charts-client.js?v=8186a283';
+                cs.defer = true;
+                document.body.appendChild(cs);
+            }
 
             if (document.querySelector('.language-mermaid')) {
                 var s = document.createElement('script');

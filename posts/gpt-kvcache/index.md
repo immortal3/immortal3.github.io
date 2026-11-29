@@ -5,7 +5,7 @@
 - Author: Dipkumar Patel
 - URL: https://dipkumar.dev/posts/gpt-kvcache/
 - Published: 2023-02-12
-- Updated: 2026-06-17
+- Updated: 2026-10-03
 - Tags: transformer, nlp, gpt, speedup
 
 ---
