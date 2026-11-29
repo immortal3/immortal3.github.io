@@ -2244,3 +2244,297 @@ pre[class*="language-"] {
         font-size: 0.6875rem;
     }
 }
+
+/* Red for outcomes where more is worse (misses, wrong answers) */
+.ch-chart {
+    --ch-bad: #dc2626;
+}
+
+.ch-stacked .ch-stack > span.ch-bad,
+.ch-stacked .ch-focus .ch-stack > span.ch-bad {
+    background: var(--ch-bad);
+}
+
+.ch-chart .ch-key.ch-bad::before {
+    background: var(--ch-bad);
+}
+
+/* Dot plot */
+.ch-dots .ch-label {
+    display: grid;
+    gap: 1px;
+}
+
+.ch-dots .ch-count {
+    color: var(--ch-muted);
+    font-size: 0.75rem;
+    font-weight: 400;
+}
+
+.ch-dots .ch-axis-values {
+    margin-right: 0;
+}
+
+.ch-dots .ch-dot-track {
+    position: relative;
+    height: calc(24px + var(--ch-lanes, 1) * 22px - 22px);
+    margin: 0;
+    background: linear-gradient(var(--ch-rule), var(--ch-rule)) left 50% / 100% 1px no-repeat;
+}
+
+.ch-dots .ch-dot {
+    position: absolute;
+    top: calc(var(--ch-lane) * 22px);
+    left: var(--ch-x);
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border: 2px solid #fafafa;
+    border-radius: 50%;
+    background: var(--ch-accent);
+    color: #fff;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1;
+    transform: translateX(-50%);
+}
+
+.ch-dots.ch-tone-bad .ch-dot {
+    background: var(--ch-bad);
+}
+
+.ch-dots .ch-dot:hover {
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.25);
+    z-index: 1;
+}
+
+.ch-dots .ch-dot-key b {
+    display: inline-grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    margin-right: 2px;
+    border-radius: 50%;
+    background: var(--ch-accent);
+    color: #fff;
+    font-size: 0.625rem;
+}
+
+.ch-dots.ch-tone-bad .ch-dot-key b {
+    background: var(--ch-bad);
+}
+
+.ch-dots .ch-dot-key::before {
+    display: none;
+}
+
+.ch-dots .ch-axis-note {
+    margin-top: 10px;
+    color: var(--ch-muted);
+    font-size: 0.75rem;
+    text-align: right;
+}
+
+/* Line chart over sections */
+.ch-line .ch-plot-frame {
+    display: grid;
+    grid-template-columns: 1.4rem minmax(0, 1fr);
+    gap: 6px 8px;
+}
+
+.ch-line .ch-axis-title {
+    color: var(--ch-muted);
+    font-size: 0.75rem;
+}
+
+.ch-line .ch-axis-y {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    text-align: center;
+    align-self: center;
+}
+
+.ch-line .ch-axis-x {
+    grid-column: 2;
+    padding-top: 38px;
+    text-align: center;
+}
+
+.ch-line .ch-plot {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    margin: 6px 4px 0 34px;
+    border-bottom: 1px solid var(--ch-rule);
+}
+
+.ch-line .ch-grid-y {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: var(--ch-pos);
+    border-top: 1px dashed var(--ch-rule);
+}
+
+.ch-line .ch-grid-y em {
+    position: absolute;
+    right: 100%;
+    margin-right: 6px;
+    color: var(--ch-muted);
+    font-size: 0.6875rem;
+    font-style: normal;
+    font-variant-numeric: tabular-nums;
+    transform: translateY(-50%);
+}
+
+.ch-line .ch-band {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--ch-from);
+    width: calc(var(--ch-to) - var(--ch-from));
+    border-left: 1px solid var(--ch-rule);
+}
+
+.ch-line .ch-band:first-child {
+    border-left: 0;
+}
+
+.ch-line .ch-band-hl {
+    background: rgba(220, 38, 38, 0.06);
+}
+
+.ch-line .ch-band em {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: grid;
+    gap: 1px;
+    padding-top: 6px;
+    color: var(--ch-ink);
+    font-size: 0.75rem;
+    font-style: normal;
+    font-weight: 500;
+    text-align: center;
+}
+
+.ch-line .ch-band em small {
+    color: var(--ch-muted);
+    font-size: 0.6875rem;
+    font-weight: 400;
+}
+
+.ch-line .ch-band-hl em small {
+    color: var(--ch-bad);
+}
+
+.ch-line .ch-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.ch-line .ch-lpt {
+    position: absolute;
+    left: var(--ch-x);
+    bottom: var(--ch-y);
+    width: 10px;
+    height: 10px;
+    border: 2px solid #fafafa;
+    border-radius: 50%;
+    background: var(--ch-c);
+    transform: translate(calc(-50% + var(--ch-dx, 0px)), 50%);
+}
+
+.ch-line .ch-lpt:hover {
+    box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.12);
+    z-index: 1;
+}
+
+.ch-line .ch-line-key::before {
+    width: 14px;
+    height: 3px;
+    background: var(--ch-c);
+}
+
+.ch-chart .ch-key img,
+.ch-chart .ch-dot img {
+    display: block;
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    border-radius: 0;
+}
+
+.ch-dots .ch-dot.ch-dot-icon,
+.ch-dots .ch-dot-key b.ch-dot-icon {
+    background: #fff;
+    box-shadow: 0 0 0 2px var(--ch-bad);
+}
+
+@media (max-width: 600px) {
+    .ch-line .ch-plot {
+        aspect-ratio: 4 / 3;
+        margin-left: 30px;
+    }
+
+    .ch-line .ch-band em {
+        font-size: 0.6875rem;
+    }
+
+    .ch-line .ch-axis-x {
+        padding-top: 44px;
+    }
+}
+
+/* Dot plot with a green -> red scale (tone: gradient) */
+.ch-dots.ch-tone-gradient .ch-dot-track {
+    background:
+        linear-gradient(var(--ch-rule), var(--ch-rule)) left 50% / 100% 1px no-repeat,
+        linear-gradient(90deg, rgba(22, 163, 74, 0.10), rgba(245, 158, 11, 0.10) 50%, rgba(220, 38, 38, 0.12));
+    border-radius: 4px;
+}
+
+.ch-dots.ch-tone-gradient .ch-dot {
+    background: var(--ch-c);
+}
+
+.ch-dots.ch-tone-gradient .ch-dot.ch-dot-icon {
+    background: #fff;
+    box-shadow: 0 0 0 2px var(--ch-c);
+}
+
+.ch-dots.ch-tone-gradient .ch-dot-key b {
+    background: #6b7280;
+}
+
+.ch-dots.ch-tone-gradient .ch-dot-key b.ch-dot-icon {
+    background: #fff;
+    box-shadow: 0 0 0 2px #9ca3af;
+}
+
+.ch-dots.ch-tone-gradient .ch-axis-values {
+    padding-bottom: 4px;
+}
+
+.ch-dots.ch-tone-gradient .ch-axis {
+    position: relative;
+}
+
+.ch-dots.ch-tone-gradient .ch-axis::after {
+    grid-column: 2;
+    height: 4px;
+    margin-bottom: 8px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #16a34a, #f59e0b 50%, #dc2626);
+    content: "";
+}
+
+@media (max-width: 600px) {
+    .ch-dots.ch-tone-gradient .ch-axis::after {
+        grid-column: 1;
+    }
+}
