@@ -3,19 +3,19 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://dipkumar.dev/</loc>
-    <lastmod>2026-11-29T13:20:32.000Z</lastmod>
+    <lastmod>2026-11-29T13:47:13.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://dipkumar.dev/blogs/</loc>
-    <lastmod>2026-11-29T13:20:32.000Z</lastmod>
+    <lastmod>2026-11-29T13:47:13.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dipkumar.dev/featured/</loc>
-    <lastmod>2026-11-29T13:20:32.000Z</lastmod>
+    <lastmod>2026-11-29T13:47:13.000Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -27,7 +27,7 @@
   </url>
   <url>
     <loc>https://dipkumar.dev/posts/llm/llm-knows-whats-on-your-wrist/</loc>
-    <lastmod>2026-11-29T13:20:32.000Z</lastmod>
+    <lastmod>2026-11-29T13:47:13.000Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

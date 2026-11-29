@@ -5,7 +5,7 @@
 Every post and note is also available as plain markdown: append `index.md` to its URL. The links below point directly at the markdown versions; drop the `index.md` suffix for the HTML version.
 
 ## Posts
-- [LLM knows what's on your wrist](https://dipkumar.dev/posts/llm/llm-knows-whats-on-your-wrist/index.md): Five vision LLMs, 100 Reddit watch photos, no web search: brand is nearly solved, exact references land about six in ten, and watches released after a model's training cutoff stumped every model with a published cutoff.
+- [LLM knows what's on your wrist](https://dipkumar.dev/posts/llm/llm-knows-whats-on-your-wrist/index.md): I showed five vision LLMs 100 watch photos from Reddit. They almost always got the brand right, got the exact model about six times in ten, and had no idea about watches released after their training cutoff.
 - [Wordmaze: a one-shot, verifier-graded puzzle for RL](https://dipkumar.dev/posts/llm/wordmaze/index.md): Wordmaze is a single-turn word-ladder puzzle with a password constraint, built to be trivially gradable for RL.
 - [Claude Managed Agents: sharp edges and gotchas](https://dipkumar.dev/posts/agents/claude-managed-agents-gotchas/index.md): What Anthropic Claude Managed Agents provide, where the API is limited, and gotchas around sessions, environments, tools, and GitHub repos.
 - [IndiGo: India's Affordable Growth Carrier, by the Numbers](https://dipkumar.dev/posts/markets/indigo-investor-view/index.md): A beginner-friendly look at IndiGo. A live widget lets you tune three assumptions about how India flies and see what that means for IndiGo's size and market value in 5 to 10 years.

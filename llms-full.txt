@@ -4,7 +4,7 @@
 
 # LLM knows what's on your wrist
 
-> Five vision LLMs, 100 Reddit watch photos, no web search: brand is nearly solved, exact references land about six in ten, and watches released after a model's training cutoff stumped every model with a published cutoff.
+> I showed five vision LLMs 100 watch photos from Reddit. They almost always got the brand right, got the exact model about six times in ten, and had no idea about watches released after their training cutoff.
 
 - Author: Dipkumar Patel
 - URL: https://dipkumar.dev/posts/llm/llm-knows-whats-on-your-wrist/
