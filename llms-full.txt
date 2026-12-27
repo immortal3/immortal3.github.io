@@ -1783,7 +1783,7 @@ If agents can reliably solve search across all of these surfaces, that would be 
 - Author: Dipkumar Patel
 - URL: https://dipkumar.dev/posts/llm/bits-per-byte/
 - Published: 2025-10-15
-- Updated: 2026-06-17
+- Updated: 2026-12-27
 - Tags: llm, tokenizer
 
 ---
@@ -1808,13 +1808,13 @@ Some popular tokenizer choices are:
 | Gemini 2.5 | SentencePiece (Unigram) | 256,000 |
 | Claude | closed-source | undisclosed |
 
-Different tokenizers ≠ comparable "tokens". So a model that uses a coarser tokenizer (fewer, longer tokens) can appear to have a lower per-token loss or perplexity, simply because the denominator changed.
+If two models assign the same total loss to the same text, the one that splits it into fewer tokens has a higher average loss per token and higher perplexity. The denominator is smaller.
 
 Instead of normalizing loss per token, normalize per byte of UTF-8 text that those tokens represent. Then, no matter how you split words into tokens, you're still asking: how many bits, on average, does the model need to encode each byte of text?
 
 ### Example: Why Per-Token Metrics Mislead
 
-Consider two models predicting "The Capital of India" -> " is Delhi" (8 bytes in UTF-8, including the space):
+Consider two models predicting `" is Delhi"` after `"The Capital of India"`. The predicted text is 9 UTF-8 bytes long, counting both the leading space and the space between `is` and `Delhi`.
 
 **Model A** (coarse tokenizer):
 - Tokens: `[" is", " Delhi"]` (2 tokens)
@@ -1839,8 +1839,8 @@ Model B looks significantly better, but it's the **same 6.0 nats** spread over m
 
 **Bits-per-byte (fair comparison):**
 ```bash
-Model A BPB:  6.0 / (ln(2) × 8) = 1.08 bits/byte
-Model B BPB:  6.0 / (ln(2) × 8) = 1.08 bits/byte  ← identical!
+Model A BPB:  6.0 / (ln(2) × 9) = 0.962 bits/byte
+Model B BPB:  6.0 / (ln(2) × 9) = 0.962 bits/byte  ← identical!
 ```
 
 BPB correctly shows both models have the same predictive quality. The apparent "improvement" in Model B's per-token metrics was purely an artifact of tokenization granularity.

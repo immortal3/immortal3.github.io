@@ -9,7 +9,7 @@
     <atom:link href="https://dipkumar.dev/feed.xml" rel="self" type="application/rss+xml" />
     <description>Essays on machine learning, AI agents, LLM internals, RAG, and distributed systems by Dipkumar Patel.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 29 Nov 2026 13:47:17 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 15:57:37 GMT</lastBuildDate>
     <generator>dipkumar.dev custom static generator</generator>
     <item>
       <title>LLM knows what&apos;s on your wrist</title>
@@ -1571,9 +1571,9 @@ Excalidraw instructions:
 <td>undisclosed</td>
 </tr>
 </tbody></table>
-<p>Different tokenizers ≠ comparable &quot;tokens&quot;. So a model that uses a coarser tokenizer (fewer, longer tokens) can appear to have a lower per-token loss or perplexity, simply because the denominator changed.</p>
+<p>If two models assign the same total loss to the same text, the one that splits it into fewer tokens has a higher average loss per token and higher perplexity. The denominator is smaller.</p>
 <p>Instead of normalizing loss per token, normalize per byte of UTF-8 text that those tokens represent. Then, no matter how you split words into tokens, you&#39;re still asking: how many bits, on average, does the model need to encode each byte of text?</p>
-<h3 id="example-why-per-token-metrics-mislead">Example: Why Per-Token Metrics Mislead</h3><p>Consider two models predicting &quot;The Capital of India&quot; -&gt; &quot; is Delhi&quot; (8 bytes in UTF-8, including the space):</p>
+<h3 id="example-why-per-token-metrics-mislead">Example: Why Per-Token Metrics Mislead</h3><p>Consider two models predicting <code>&quot; is Delhi&quot;</code> after <code>&quot;The Capital of India&quot;</code>. The predicted text is 9 UTF-8 bytes long, counting both the leading space and the space between <code>is</code> and <code>Delhi</code>.</p>
 <p><strong>Model A</strong> (coarse tokenizer):</p>
 <ul>
 <li>Tokens: <code>[&quot; is&quot;, &quot; Delhi&quot;]</code> (2 tokens)</li>
@@ -1595,8 +1595,8 @@ Model B perplexity:  exp(2.0) = 7.39        ← appears better!
 </code></pre>
 <p>Model B looks significantly better, but it&#39;s the <strong>same 6.0 nats</strong> spread over more tokens.</p>
 <p><strong>Bits-per-byte (fair comparison):</strong></p>
-<pre><code class="language-bash">Model A BPB:  6.0 / (ln(2) × 8) = 1.08 bits/byte
-Model B BPB:  6.0 / (ln(2) × 8) = 1.08 bits/byte  ← identical!
+<pre><code class="language-bash">Model A BPB:  6.0 / (ln(2) × 9) = 0.962 bits/byte
+Model B BPB:  6.0 / (ln(2) × 9) = 0.962 bits/byte  ← identical!
 </code></pre>
 <p>BPB correctly shows both models have the same predictive quality. The apparent &quot;improvement&quot; in Model B&#39;s per-token metrics was purely an artifact of tokenization granularity.</p>
 <h3 id="implementation">Implementation</h3><p>Below is the simplified and more readable version of the <a href="https://github.com/karpathy/nanochat/blob/master/nanochat/loss_eval.py">original code</a>.</p>
