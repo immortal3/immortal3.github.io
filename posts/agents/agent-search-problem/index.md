@@ -5,7 +5,7 @@
 - Author: Dipkumar Patel
 - URL: https://dipkumar.dev/posts/agents/agent-search-problem/
 - Published: 2026-03-16
-- Updated: 2026-10-03
+- Updated: 2026-12-31
 - Tags: agents, rag, search, mcp, llm
 
 ---
@@ -149,7 +149,7 @@ Even after you decompose a question well, a bunch of hard problems remain:
 - the system still has to decide when it has enough evidence and when to keep searching
 - each extra retrieval step adds latency and cost
 
-Microsoft's own [agentic retrieval docs](https://learn.microsoft.com/en-us/azure/search/search-agentic-retrieval-concept) say the LLM-based query planning adds latency, even if parallel execution helps compensate. That tradeoff is important. Agentic RAG is not a free accuracy upgrade. It is a better search policy with more moving parts.
+Microsoft's own [agentic retrieval docs](https://learn.microsoft.com/en-us/azure/search/search-agentic-retrieval-concept) say the LLM-based query planning adds latency, even if parallel execution helps compensate. That tradeoff is important. Agentic RAG is not a free accuracy upgrade. It is a better search policy with more moving parts. If you are the one paying for those extra calls, I wrote a separate [cost checklist for agents and harnesses](/posts/agents/agent-harness-cost-checklist/).
 
 A very normal real-world example is enterprise support. A user asks: "Does our enterprise plan support SSO for contractors, what changed in the last release, and are there regional limits for EU tenants?" The answer might live across pricing docs, old help-center pages, release notes, and an internal policy page. Agentic RAG is clearly better than one-shot top-k retrieval here because it can break the question apart. But it can still fail if one of those sources is stale, if the important caveat is hidden in a table, or if the retrieval system stops after finding something merely plausible.
 

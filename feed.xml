@@ -9,7 +9,7 @@
     <atom:link href="https://dipkumar.dev/feed.xml" rel="self" type="application/rss+xml" />
     <description>Essays on machine learning, AI agents, LLM internals, RAG, and distributed systems by Dipkumar Patel.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 27 Dec 2026 15:57:37 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 06:04:55 GMT</lastBuildDate>
     <generator>dipkumar.dev custom static generator</generator>
     <item>
       <title>LLM knows what&apos;s on your wrist</title>
@@ -1391,7 +1391,7 @@ Excalidraw instructions:
 <li>the system still has to decide when it has enough evidence and when to keep searching</li>
 <li>each extra retrieval step adds latency and cost</li>
 </ul>
-<p>Microsoft&#39;s own <a href="https://learn.microsoft.com/en-us/azure/search/search-agentic-retrieval-concept">agentic retrieval docs</a> say the LLM-based query planning adds latency, even if parallel execution helps compensate. That tradeoff is important. Agentic RAG is not a free accuracy upgrade. It is a better search policy with more moving parts.</p>
+<p>Microsoft&#39;s own <a href="https://learn.microsoft.com/en-us/azure/search/search-agentic-retrieval-concept">agentic retrieval docs</a> say the LLM-based query planning adds latency, even if parallel execution helps compensate. That tradeoff is important. Agentic RAG is not a free accuracy upgrade. It is a better search policy with more moving parts. If you are the one paying for those extra calls, I wrote a separate <a href="/posts/agents/agent-harness-cost-checklist/">cost checklist for agents and harnesses</a>.</p>
 <p>A very normal real-world example is enterprise support. A user asks: &quot;Does our enterprise plan support SSO for contractors, what changed in the last release, and are there regional limits for EU tenants?&quot; The answer might live across pricing docs, old help-center pages, release notes, and an internal policy page. Agentic RAG is clearly better than one-shot top-k retrieval here because it can break the question apart. But it can still fail if one of those sources is stale, if the important caveat is hidden in a table, or if the retrieval system stops after finding something merely plausible.</p>
 <p>And this gets worse as the organization gets bigger.</p>
 <p>At small scale, RAG usually fails in understandable ways: bad chunking, weak embeddings, poor prompts. At big-company scale, it starts failing for more boring reasons:</p>

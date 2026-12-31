@@ -41,7 +41,7 @@
             <meta property="og:image:alt" content="Agents Can Reason. They Still Can&#39;t Really Search. — Dip" />
             
             <meta property="article:published_time" content="2026-03-16T18:30:00.000Z" />
-            <meta property="article:modified_time" content="2026-10-03T07:35:44.000Z" />
+            <meta property="article:modified_time" content="2026-12-31T06:04:54.000Z" />
             <meta property="article:author" content="Dipkumar Patel" />
             
             <meta property="article:tag" content="agents" />
@@ -72,7 +72,7 @@
                 onload="this.onload=null;this.rel='stylesheet'">
             <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Geist:wght@300;400;500;600;700&display=swap"></noscript>
 
-            <link rel="stylesheet" href="/static/style.css?v=834743cf">
+            <link rel="stylesheet" href="/static/style.css?v=aa3aa52e">
             
             
             <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css"
@@ -80,7 +80,7 @@
             
             
             <script type="application/ld+json">
-            {"@context":"https://schema.org","@type":"BlogPosting","headline":"Agents Can Reason. They Still Can't Really Search.","description":"Agents have a search problem across the whole stack: web search, RAG, tool discovery, skills/workflow loading, and even context compaction.","datePublished":"2026-03-16T18:30:00.000Z","dateModified":"2026-10-03T07:35:44.000Z","inLanguage":"en","keywords":"agents, rag, search, mcp, llm","wordCount":4498,"author":{"@type":"Person","name":"Dipkumar Patel","alternateName":"Dip","url":"https://dipkumar.dev","image":"https://dipkumar.dev/static/profile_image.jpeg","jobTitle":"Founding Engineer","worksFor":{"@type":"Organization","name":"Rapidflare","url":"https://rapidflare.ai"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Ahmedabad University","url":"https://ahduni.edu.in"},"knowsAbout":["Machine Learning","Large Language Models","LLM Inference","AI Agents","Retrieval-Augmented Generation","Distributed Systems"],"sameAs":["https://github.com/immortal3","https://x.com/immortaldip","https://www.linkedin.com/in/dipkumar-p-patel/"]},"publisher":{"@type":"Organization","name":"Dipkumar Patel","url":"https://dipkumar.dev","logo":{"@type":"ImageObject","url":"https://dipkumar.dev/static/icon.jpeg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://dipkumar.dev/posts/agents/agent-search-problem/"},"image":{"@type":"ImageObject","url":"https://dipkumar.dev/og/agents/agent-search-problem.jpg","width":1200,"height":630}}
+            {"@context":"https://schema.org","@type":"BlogPosting","headline":"Agents Can Reason. They Still Can't Really Search.","description":"Agents have a search problem across the whole stack: web search, RAG, tool discovery, skills/workflow loading, and even context compaction.","datePublished":"2026-03-16T18:30:00.000Z","dateModified":"2026-12-31T06:04:54.000Z","inLanguage":"en","keywords":"agents, rag, search, mcp, llm","wordCount":4523,"author":{"@type":"Person","name":"Dipkumar Patel","alternateName":"Dip","url":"https://dipkumar.dev","image":"https://dipkumar.dev/static/profile_image.jpeg","jobTitle":"Founding Engineer","worksFor":{"@type":"Organization","name":"Rapidflare","url":"https://rapidflare.ai"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Ahmedabad University","url":"https://ahduni.edu.in"},"knowsAbout":["Machine Learning","Large Language Models","LLM Inference","AI Agents","Retrieval-Augmented Generation","Distributed Systems"],"sameAs":["https://github.com/immortal3","https://x.com/immortaldip","https://www.linkedin.com/in/dipkumar-p-patel/"]},"publisher":{"@type":"Organization","name":"Dipkumar Patel","url":"https://dipkumar.dev","logo":{"@type":"ImageObject","url":"https://dipkumar.dev/static/icon.jpeg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://dipkumar.dev/posts/agents/agent-search-problem/"},"image":{"@type":"ImageObject","url":"https://dipkumar.dev/og/agents/agent-search-problem.jpg","width":1200,"height":630}}
             </script>
             
             
@@ -123,7 +123,7 @@
                                         <div class="date-meta">
                                             March 17, 2026
                                             
-                                            <span class="updated-date">· Updated Oct 3, 2026</span>
+                                            <span class="updated-date">· Updated Dec 31, 2026</span>
                                             
                                             
                                             <span class="reading-time">23 min read</span>
@@ -344,7 +344,7 @@ Excalidraw instructions:
 <li>the system still has to decide when it has enough evidence and when to keep searching</li>
 <li>each extra retrieval step adds latency and cost</li>
 </ul>
-<p>Microsoft&#39;s own <a href="https://learn.microsoft.com/en-us/azure/search/search-agentic-retrieval-concept">agentic retrieval docs</a> say the LLM-based query planning adds latency, even if parallel execution helps compensate. That tradeoff is important. Agentic RAG is not a free accuracy upgrade. It is a better search policy with more moving parts.</p>
+<p>Microsoft&#39;s own <a href="https://learn.microsoft.com/en-us/azure/search/search-agentic-retrieval-concept">agentic retrieval docs</a> say the LLM-based query planning adds latency, even if parallel execution helps compensate. That tradeoff is important. Agentic RAG is not a free accuracy upgrade. It is a better search policy with more moving parts. If you are the one paying for those extra calls, I wrote a separate <a href="/posts/agents/agent-harness-cost-checklist/">cost checklist for agents and harnesses</a>.</p>
 <p>A very normal real-world example is enterprise support. A user asks: &quot;Does our enterprise plan support SSO for contractors, what changed in the last release, and are there regional limits for EU tenants?&quot; The answer might live across pricing docs, old help-center pages, release notes, and an internal policy page. Agentic RAG is clearly better than one-shot top-k retrieval here because it can break the question apart. But it can still fail if one of those sources is stale, if the important caveat is hidden in a table, or if the retrieval system stops after finding something merely plausible.</p>
 <p>And this gets worse as the organization gets bigger.</p>
 <p>At small scale, RAG usually fails in understandable ways: bad chunking, weak embeddings, poor prompts. At big-company scale, it starts failing for more boring reasons:</p>
